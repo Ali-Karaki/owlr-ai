@@ -468,9 +468,6 @@ pulse in the agent's color. Click a node to open its file; drag to pan,
 scroll to zoom. The layout is computed by the extension (`map-layout.ts`) and
 is deterministic, the webview only draws it.
 
-`tests/map.rs` checks the output against the hand-written ground truth of
-the map lab (`../owlr-map-lab`, or `OWLR_MAP_LAB`) and is skipped without it.
-
 ## Inside the extension (`vscode/src/`)
 
 | File | Role |
@@ -698,9 +695,6 @@ suites on Linux, Windows and macOS (Apple Silicon and Intel) before merge.
 cargo test --locked && cargo clippy --all-targets --locked
 cd vscode && npm ci && npm test            # builds with tsc, then node --test
 ```
-
-The map ground-truth check uses `../owlr-map-lab` or `OWLR_MAP_LAB` and
-skips the comparison if the lab is absent.
 
 The extension checks `~/.cargo/bin` (or `$CARGO_HOME/bin`) first, then its
 bundled CLI, then `PATH`. The setup command runs the installed CLI so hooks
