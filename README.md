@@ -194,6 +194,22 @@ for example **Codex PowerShell 2**, up to `owlr.agentTerminals` tabs per agent
 (3 by default). Further commands wait in line, and `owlr run` reports the
 position on stderr. A command typed in an agent tab also keeps the tab busy.
 
+Owlr keeps the first tab and any tab where you run a command yourself.
+An extra tab closes when all the Codex or Claude Code sessions known to have
+used it have ended, provided every command had a session ID. Ending a turn
+doesn't end a session. Otherwise an idle extra tab closes after 5 minutes,
+including for Gemini and clients without session IDs. The timer starts again
+after each command. A selected VS Code tab waits until you switch away.
+Set `owlr.terminalIdleMinutes` to an integer of at least 3 or to `null` to
+disable automatic closure.
+
+Before closing an extra tab, even at session end, Owlr checks for child
+processes and unfinished PowerShell jobs. On Linux and macOS it also checks
+for other processes on the same terminal. If a check fails or finds activity,
+Owlr keeps the tab open and retries after the configured interval. Closing a
+tab discards its shell state. Use `null` if you need to preserve that state
+or rely on detached work that can no longer be traced to the shell.
+
 The terminal uses VS Code shell integration. Owlr zsh tabs load your shell
 configuration and skip Oh My Posh prompt hooks so VS Code can report when
 a command finishes. Other terminals keep their usual prompt. On macOS and Linux,
@@ -334,6 +350,14 @@ command opens the next one, for example **Codex PowerShell 7 (2)**, up to
 `agentTerminals` tabs per agent and shell (3 by default, at most 8). Set it in
 `~/.owlr/preferences.json`, for example `{"agentTerminals": 2}`. Beyond the
 limit `owlr run` waits for a free tab and says so on stderr.
+
+Windows Terminal uses the idle timeout because standalone tabs don't receive
+session-end events. The first tab and tabs used manually stay open. Set
+`terminalIdleMinutes` in `~/.owlr/preferences.json` to change the 5-minute
+timeout (minimum 3) or use `null` to disable it. Extra tabs check this
+preference on startup, after commands and before closing. Active child
+processes, unfinished PowerShell jobs and inconclusive checks postpone
+closure by another full interval.
 
 ```powershell
 owlr run --standalone 'cargo test'
