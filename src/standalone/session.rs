@@ -446,7 +446,6 @@ mod tests {
         let program = PathBuf::from(env::var_os("SystemRoot").unwrap())
             .join("System32/WindowsPowerShell/v1.0/powershell.exe");
         let mut shell = Session::start("powershell", &program, true).unwrap();
-        assert!(shell.safe_to_close());
         let run = |shell: &mut Session, command| {
             assert_eq!(shell.execute(command, None).unwrap(), (0, false));
         };
@@ -455,6 +454,13 @@ mod tests {
             "if ($owlrWaitHandles -isnot [Threading.WaitHandle[]] \
                 -or $owlrWaitHandles.Length -ne 3) { throw 'invalid probe handles' }",
         );
+        // Let Windows PowerShell initialize its job providers before timing
+        // the first idle probe. A cold Get-Job can exceed the probe deadline.
+        run(
+            &mut shell,
+            "$null = Microsoft.PowerShell.Core\\Get-Job -ErrorAction Stop",
+        );
+        assert!(shell.safe_to_close());
         run(&mut shell, "$keep=789; $task=Start-Job { Start-Sleep 30 }");
         assert!(!shell.safe_to_close());
         run(&mut shell, "$task | Stop-Job; $task | Remove-Job");
