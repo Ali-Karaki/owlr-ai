@@ -99,17 +99,21 @@ fn powershell_reuses_variables_and_reports_native_status() {
             -or $owlrWaitHandles.Length -ne 2) { throw 'unexpected probe' }\n\
          $example = 'caffè'\n\
          function Get-Example { $example }\n\
-         Set-Location ..\n\
+         $start = $PWD.Path\n\
+         Set-Location .. -ErrorAction Stop\n\
+         $moved = $PWD.Path\n\
+         if ($moved -eq $start) { throw 'directory did not change' }\n\
          [Console]::Write($PID)",
     );
-    assert!(initial.status.success());
+    assert!(initial.status.success(), "{initial:?}");
     let resumed = host.run(
-        "if ((Get-Example) -ne 'caffè' -or $PWD.Path -ne $env:USERPROFILE) { throw 'lost state' }\n\
+        "if ((Get-Example) -ne 'caffè') { throw 'lost function or variable' }\n\
+         if ($PWD.Path -ne $moved) { throw 'lost working directory' }\n\
          [Console]::Write($PID)",
     );
-    assert!(resumed.status.success());
+    assert!(resumed.status.success(), "{resumed:?}");
     assert!(!initial.stdout.is_empty());
-    assert_eq!(resumed.stdout, initial.stdout);
+    assert_eq!(resumed.stdout, initial.stdout, "PowerShell process changed");
     let result = host.run("[Console]::Write($example); cmd.exe /d /c exit 7");
     assert_eq!(result.status.code(), Some(7));
     assert_eq!(result.stdout, "caffè".as_bytes());
