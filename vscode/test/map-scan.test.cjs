@@ -384,7 +384,8 @@ test("Codex and Claude reuse the extension executable only outside the workspace
         const s = make([], root, [name, "sonnet"]);
         await s.scan.choose();
         assert.deepEqual(s.errors, []);
-        assert.deepEqual(s.binaries, [fs.realpathSync(binary)]);
+        // The provider's async realpath expands Windows 8.3 aliases in the temp directory.
+        assert.deepEqual(s.binaries, [fs.realpathSync.native(binary)]);
         assert.match(s.dialogs[0][0], /IDE extension/);
         assert.deepEqual(s.done, [[root, true]]);
         const unsafe = make([], extension, [name]);
