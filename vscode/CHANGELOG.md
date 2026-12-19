@@ -20,6 +20,30 @@
   Antigravity history when using `agy`. The scan reports any uncertainty
   about cleanup.
 
+## 0.1.30 - 2026-12-19
+
+### Fixed
+
+- `owlr map` now rejects an unknown `--format` or `--view` value with the
+  accepted choices before it checks the setup, lists files or writes `--out`.
+- Mermaid ER diagrams show tables such as `order-items` and
+  `n_order_2ditems` as separate entities instead of merging them into one.
+- Project Map now reads SQL enum values such as `'can''t'` as a single value, `can't`.
+
+Platform packages include Owlr CLI 0.1.9. If you use the universal extension,
+update your separately installed CLI to 0.1.9 to get these fixes.
+
+## 0.1.29 - 2026-12-18
+
+### Fixed
+
+- Project Map now links Prisma foreign keys to the correct columns and shows
+  the declared delete action even when a relation name contains text such
+  as `references:` or `onDelete:`.
+
+Platform packages include Owlr CLI 0.1.8. If you use the universal extension,
+update your separately installed CLI to 0.1.8 to get this fix.
+
 ## 0.1.28 - 2026-12-18
 
 ### Getting started with this release
