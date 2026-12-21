@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Raising `owlr.agentTerminals` in VS Code now starts waiting `owlr run`
+  commands at once, oldest first, instead of after a running command
+  finishes. Lowering it still lets running commands finish.
+
 ## 0.1.31 - 2026-12-20
 
 ### Added
