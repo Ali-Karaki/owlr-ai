@@ -2,14 +2,20 @@
 
 ## Unreleased
 
-- AI Blame's agent filter now has an **All agents** reset that also shows
-  providers discovered later, including after reopening VS Code.
-- Raising `owlr.agentTerminals` in VS Code now starts waiting `owlr run`
-  commands at once, oldest first, instead of after a running command
-  finishes. Lowering it still lets running commands finish.
-- Removing a folder from the VS Code workspace now cancels its waiting
-  `owlr run` commands. Previously, one could still be handed to a terminal
-  tab if a running command finished while the folder was closing.
+## 0.1.32 - 2026-12-22
+
+### Added
+
+- Choose **All agents** in the AI Blame filter to show every agent, including
+  those discovered later. The setting persists when you reopen VS Code.
+
+### Fixed
+
+- Raising `owlr.agentTerminals` now starts waiting `owlr run` commands
+  immediately, oldest first. Lowering the limit lets running commands finish.
+- Removing a folder from a VS Code workspace now cancels its queued
+  `owlr run` commands, even if a running command finishes while the folder
+  is closing.
 
 ## 0.1.31 - 2026-12-20
 
