@@ -4,6 +4,8 @@
 
 ### Added
 
+- Project Map now resolves local TypeScript and JavaScript path aliases from
+  `tsconfig.json` and `jsconfig.json` (`baseUrl` and `paths`).
 - Project Map now recognizes Drizzle ORM PostgreSQL `pgTable(...)` schemas,
   columns, primary keys and foreign-key relations in the Data view.
 - The VS Code status bar now shows how many edits are waiting during replay,
