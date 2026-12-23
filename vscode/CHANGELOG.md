@@ -4,6 +4,8 @@
 
 ### Added
 
+- Project Map now recognizes Drizzle ORM PostgreSQL `pgTable(...)` schemas,
+  columns, primary keys and foreign-key relations in the Data view.
 - The VS Code status bar now shows how many edits are waiting during replay,
   even when playback is paused.
 - Run `owlr status --json` to get a read-only, machine-readable JSON status
