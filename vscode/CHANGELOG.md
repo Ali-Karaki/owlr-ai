@@ -4,6 +4,8 @@
 
 ### Added
 
+- The VS Code status bar now shows how many edits are waiting during replay,
+  even when playback is paused.
 - Run `owlr status --json` to get a read-only, machine-readable JSON status
   report for watch flags, editor listeners and agent integrations.
 - Run **Owlr AI: Clear AI Blame Markers** to forget stored AI Blame gutter
